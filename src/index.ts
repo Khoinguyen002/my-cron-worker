@@ -12,6 +12,13 @@
  */
 
 export default {
+	async scheduled(controller, env, ctx) {
+		console.log('Cron is running at', new Date().toISOString());
+		console.log('WARMING_ENDPOINTS', env.WARMING_ENDPOINTS);
+
+		const res = await fetch(env.WARMING_ENDPOINTS);
+		console.log('Response:', res.statusText);
+	},
 	async fetch(request, env, ctx): Promise<Response> {
 		return new Response('Hello World!');
 	},
